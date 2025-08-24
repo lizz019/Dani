@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para mi persona favorita❤️</title>
+  <meta name="description" content="Una pequeña página para decirte cuánto te amo." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+  <style>
+    :root{
+      --rose:#ff4d6d;
+      --rose-dark:#d1204a;
+      --bg:#0f0f14;
+      --fg:#f7f7fb;
+      --muted:#cfcfde;
+      --card:#171722;
+      --glass:rgba(255,255,255,.06);
+      --accent:#ffd166;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+      color:var(--fg); background:
+        radial-gradient(1200px 700px at 10% -10%, #2a0f1f 0%, rgba(0,0,0,0) 60%),
+        radial-gradient(900px 500px at 110% 20%, #1a0a2a 0%, rgba(0,0,0,0) 60%),
+        linear-gradient(160deg,#0d0b10,#12111a 60%, #0b0a10);
+      overflow-x:hidden;
+    }
+
+    body::before {
+  content: "";
+  position: fixed;
+  top:0;left:0;right:0;bottom:0;
+  background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: twinkle 6s infinite alternate;
+  pointer-events:none;
+}
+@keyframes twinkle {
+  from {opacity: 0.4;}
+  to {opacity: 0.9;}
+}
+    a{color:var(--accent); text-decoration:none}
+    header{
+      position:relative; padding:96px 20px 64px; text-align:center; overflow:hidden;
+    }
+    .title{
+      font-size: clamp(28px, 5vw, 56px); margin:0 0 8px; font-weight:800; letter-spacing:.5px;
+      background:linear-gradient(0deg,#fff,#ffdcdc); -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow:0 6px 40px rgba(255,77,109,.35);
+    }
+    .subtitle{margin:4px 0 16px; color:var(--muted)}
+    .typewriter{
+      display:inline-block; border-right:2px solid var(--accent); white-space:nowrap; overflow:hidden;
+      font-size:clamp(16px,2.6vw,22px); max-width:95vw
+    }
+    .cta{
+      display:inline-flex; gap:12px; margin-top:18px;
+    }
+
+    .btn {
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+    .btn{
+      border:0; outline:0; padding:12px 18px; border-radius:12px; cursor:pointer; font-weight:700;
+      background:linear-gradient(180deg,var(--rose),var(--rose-dark)); color:white; box-shadow:0 8px 24px rgba(255,77,109,.35);
+    }
+    .btn.secondary{background:var(--glass); backdrop-filter: blur(6px); color:var(--fg); border:1px solid rgba(255,255,255,.08)}
+    /* hearts */
+    .hearts{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+    .heart{
+      position:absolute; font-size:16px; opacity:.7; filter:drop-shadow(0 6px 12px rgba(255,77,109,.35));
+      animation: floatUp linear forwards;
+    }
+    @keyframes floatUp{
+      from{transform: translateY(0) translateX(0) scale(.8); opacity:.0}
+      10%{opacity:.8}
+      to{transform: translateY(-120vh) translateX(var(--x,0)) scale(1.2); opacity:.0}
+    }
+
+    main{padding: 0 20px 80px}
+    .grid{
+      display:grid; gap:18px; grid-template-columns: repeat(12,1fr); max-width:1100px; margin:0 auto;
+    }
+    .card{
+      grid-column: span 12; background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    .split{display:grid; gap:18px; grid-template-columns:1.2fr .8fr}
+    .kpi{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:6px
+    }
+    .kpi .mini{
+      background:var(--card); border-radius:12px; padding:14px; text-align:center; border:1px solid rgba(255,255,255,.06)
+    }
+    .kpi h3{margin:0; font-size:22px}
+    .muted{color:var(--muted); font-size:14px}
+
+    .timeline{display:grid; gap:14px; margin-top:4px}
+    .event{
+      display:grid; gap:10px; grid-template-columns:auto 1fr; align-items:start; background:var(--card);
+      border:1px solid rgba(255,255,255,.06); border-radius:12px; padding:12px;
+    }
+    .badge{
+      background:var(--rose); color:#fff; font-weight:700; font-size:12px; padding:6px 8px; border-radius:999px; white-space:nowrap;
+      box-shadow:0 6px 18px rgba(255,77,109,.35)
+    }
+
+    .card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 36px rgba(255,77,109,0.4);
+}
+
+    .gallery{
+      display:grid; gap:8px; grid-template-columns:repeat(6,1fr);
+    }
+    .gallery img{
+      width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:10px; border:1px solid rgba(255,255,255,.06)
+    }
+    .letter{
+      min-height:160px; line-height:1.65; font-size:16px
+    }
+
+    body { font-family: 'Poppins', sans-serif; }
+h1,h2 { font-family: 'Great Vibes', cursive; }
+
+
+footer {
+  font-family: 'Great Vibes', cursive;
+  font-size: 18px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 6px #ff4d6d; }
+  to { text-shadow: 0 0 20px #ff99ac, 0 0 40px #ff4d6d; }
+}
+    .audio{
+      display:flex; align-items:center; gap:10px; margin-top:8px
+    }
+
+    footer{ text-align:center; color:var(--muted); padding:36px 12px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .split{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (min-width:901px){
+      .card--half{grid-column: span 6}
+      .card--full{grid-column: span 12}
+    }
+  </style>
+</head>
+<body>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+  <header>
+    <h1 class="title">Para Dani<span id="nombre"><!-- EDITA AQUÍ: nombre --></span> ❤️</h1>
+    <p class="subtitle">
+      <span class="typewriter" id="typer"></span>
+    </p>
+
+    <div class="cta">
+      <button class="btn" id="btnPlay">Mi ingeniero favorito</button>
+      <a class="btn secondary" id="btnWhats" href="#"  rel="noopener">Mi hombre</a>
+    </div>
+
+    <!-- corazones animados -->
+    <div class="hearts" id="hearts"></div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <!-- Cuenta regresiva + mini KPIs -->
+      <article class="card card--half">
+        <h2>Nuestro primer dia🎉</h2>
+        <p class="muted">Recuerdos:</p>
+        <div class="kpi">
+          <div class="mini"><h3 id="dd">--</h3><div class="muted">Días</div></div>
+          <div class="mini"><h3 id="hh">--</h3><div class="muted">Horas</div></div>
+          <div class="mini"><h3 id="mm">--</h3><div class="muted">Minutos</div></div>
+        </div>
+      </article>
+
+      <!-- Carta -->
+      <article class="card card--half">
+        <h2>Una carta para ti 💌</h2>
+        <div class="letter" id="carta">
+          <!-- EDITA AQUÍ: tu carta -->
+          Mi niño hermoso, mi muchachito hermoso,
+
+Cuando estoy contigo, siento una paz y una alegría que no encuentro en ningún otro lado. 
+Cada momento es especial, desde las conversaciones más profundas hasta las risas más tontas. 
+Y si te soy honesta, hay algo en tus abrazos que me hace sentir en casa, como si el mundo exterior no existiera, y solo e
+stuviéramos tú y yo. Es en esos instantes que todo el estrés y las preocupaciones se desvanecen.
+
+Me ilusiona mucho la idea de todo lo que estamos construyendo. La idea de ser pareja, de compartir cada día y cada sueño 
+contigo es el mejor plan que podría imaginar. Sé que contigo a mi lado, todo será más bonito.
+
+Gracias por ser como eres, por tu forma de ver la vida, por tu cariño y por hacerme sentir tan bien. 
+Eres una persona increíble y me siento muy afortunada de tenerte en mi vida.
+        </div>
+      </article>
+
+      <!-- Recuerdos -->
+      <article class="card card--full">
+        <h2>Nuestros recuerdos favoritos 📸</h2>
+        <div class="gallery" id="galeria">
+          <!-- EDITA: reemplaza src por rutas a tus fotos (pueden estar en la misma carpeta) -->
+          <img alt="Recuerdo 1" src="imagenes/loading.png" />
+          <img alt="Recuerdo 2" src="imagenes/loading-2.png" />
+          <img alt="Recuerdo 3" src="imagenes/loading.png" />
+          <img alt="Recuerdo 4" src="imagenes/loading-2.png" />
+          <img alt="Recuerdo 5" src="imagenes/loading.png" />
+          <img alt="Recuerdo 6" src="imagenes/loading-2.png" />
+        </div>
+      </article>
+
+      <!-- Línea de tiempo -->
+      <article class="card card--full">
+        <h2>Nuestra historia ⏳</h2>
+        <div class="timeline">
+          <div class="event">
+            <span class="badge">Día 1</span>
+            <div><!-- EDITA AQUÍ -->Nos conocimos y todo cambió.</div>
+          </div>
+          <div class="event">
+            <span class="badge">Primera cita</span>
+            <div><!-- EDITA AQUÍ -->Descubrí que el tiempo vuela contigo.</div>
+          </div>
+          <div class="event">
+            <span class="badge">Nuestro lugar</span>
+            <div><!-- EDITA AQUÍ -->Ese café donde caben todos nuestros sueños.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Promesas -->
+      <article class="card card--half">
+        <h2>Mis promesas para ti 🤝</h2>
+        <ul>
+          <li><!-- EDITA -->Escucharte con el corazón.</li>
+          <li><!-- EDITA -->Hacerte reír incluso en los días grises.</li>
+          <li><!-- EDITA -->Caminar a tu lado en cada aventura.</li>
+        </ul>
+      </article>
+
+      <!-- Datos de contacto / CTA -->
+      <article class="card card--half">
+        <h2>Nuestro plan favortio✨</h2>
+        <p>Tomar <strong><!-- EDITA -->tintico</strong> mientras conversamos.</p>
+        <p class="muted">Confírmame por WhatsApp o presiona el botón de arriba.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Hecho con ❤️ por <!-- EDITA: tu nombre -->Alguien que te ama. <br>
+    <small>© <span id="year"></span></small>
+  </footer>
+
+  <!-- Música (opcional): reemplaza por tu archivo MP3 local si quieres -->
+  <audio id="audio" prelo
